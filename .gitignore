@@ -1,0 +1,19 @@
+node_modules
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
+
+# Environment files
+.env
+.env*.local
+
+# Downloaded BodyParts3D meshes (scripts/build-head-model.mjs)
+.cache
+
+# Local tools and test output
+preview
+.playwright-mcp
+.vercel
+npm-debug.log*
+.DS_Store
