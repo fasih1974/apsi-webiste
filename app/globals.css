@@ -121,9 +121,10 @@ p { text-wrap: pretty; }
   background-size: 64px 64px;
   mask-image: radial-gradient(70% 70% at 60% 45%, #000 30%, transparent 80%);
 }
+/* The 3D figure fills the laptop-shaped band at the top of the screen (all of it on laptops) */
 #stage {
-  position: fixed; inset: 0; z-index: 1;
-  width: 100%; height: 100%; display: block;
+  position: fixed; top: 0; left: 0; z-index: 1;
+  width: 100%; height: calc(var(--vh) * 100); display: block;
   touch-action: pan-y;
   cursor: grab;
   opacity: 0;
@@ -132,7 +133,7 @@ p { text-wrap: pretty; }
 #stage.is-ready { opacity: 1; }
 #stage.is-dragging { cursor: grabbing; }
 .stage-status {
-  position: fixed; left: 50%; bottom: 28px; z-index: 4;
+  position: fixed; left: 50%; top: calc(var(--vh) * 100 - 72px); z-index: 4;
   transform: translateX(-50%);
   display: flex; align-items: center; gap: 12px;
   padding: 10px 16px; border-radius: 999px;
@@ -307,7 +308,7 @@ p { text-wrap: pretty; }
 .hint { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--muted); }
 
 /* ---------- Home: scan tour (sticky, camera flies zone by zone) ---------- */
-.tour { position: relative; height: calc(var(--vh) * 420); }
+.tour { position: relative; height: calc(var(--vh-full, var(--vh)) * 100 + var(--vh) * 320); }
 .tour__sticky { position: sticky; top: 0; height: calc(var(--vh) * 100); display: flex; align-items: center; }
 .tour__card {
   width: min(500px, 100%); padding: 30px 32px 32px; border-radius: 28px;
@@ -329,7 +330,7 @@ p { text-wrap: pretty; }
 .tour__go { display: inline-block; margin-top: 18px; }
 
 /* ---------- Home: treatments strip (vertical scroll moves it sideways) ---------- */
-.hstrip { position: relative; height: calc(var(--vh) * 330); }
+.hstrip { position: relative; height: calc(var(--vh-full, var(--vh)) * 100 + var(--vh) * 230); }
 .hstrip__sticky { position: sticky; top: 0; height: calc(var(--vh) * 100); overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: clamp(28px, calc(var(--vw) * 4), 48px); }
 .hstrip__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 40px; }
 .hstrip__head .lead { max-width: 28em; }
@@ -529,7 +530,7 @@ p { text-wrap: pretty; }
 
 /* ---------- Booking drawer ---------- */
 .book {
-  width: min(540px, calc(var(--vw) * 100)); max-width: calc(var(--vw) * 100); height: calc(var(--vh) * 100); max-height: calc(var(--vh) * 100);
+  width: min(540px, calc(var(--vw) * 100)); max-width: calc(var(--vw) * 100); height: calc(var(--vh-full, var(--vh)) * 100); max-height: calc(var(--vh-full, var(--vh)) * 100);
   margin: 0 0 0 auto; padding: 0; border: 0; border-left: 1px solid var(--line);
   background: var(--night-2); color: var(--bone);
   transform: translateX(100%); transition: transform 0.55s var(--ease);
@@ -584,7 +585,7 @@ p { text-wrap: pretty; }
 .book__foot .btn { flex: 1; }
 
 /* ---------- Mobile menu ---------- */
-.menu { width: calc(var(--vw) * 100); max-width: calc(var(--vw) * 100); height: calc(var(--vh) * 100); max-height: calc(var(--vh) * 100); margin: 0; padding: 0; border: 0; background: var(--night); color: var(--bone); }
+.menu { width: calc(var(--vw) * 100); max-width: calc(var(--vw) * 100); height: calc(var(--vh-full, var(--vh)) * 100); max-height: calc(var(--vh-full, var(--vh)) * 100); margin: 0; padding: 0; border: 0; background: var(--night); color: var(--bone); }
 .menu[open] { display: flex; flex-direction: column; }
 .menu::backdrop { background: transparent; }
 .menu__top { display: flex; align-items: center; justify-content: space-between; height: var(--header); padding: 0 var(--gutter); }
@@ -596,7 +597,7 @@ p { text-wrap: pretty; }
 /* ---------- Face & scalp page ---------- */
 .aes-jump { display: flex; gap: 10px; margin-top: 26px; }
 /* Pinned panel: two screens of scroll, one card on screen at a time */
-.aes-pin { position: relative; height: calc(var(--vh) * 220); }
+.aes-pin { position: relative; height: calc(var(--vh-full, var(--vh)) * 100 + var(--vh) * 120); }
 .aes-mark { position: absolute; left: 0; top: 0; width: 1px; height: 1px; }
 .aes-mark--end { top: auto; bottom: calc(var(--vh) * 100); }
 .aes-pin__sticky { position: sticky; top: 0; height: calc(var(--vh) * 100); padding-top: var(--header); display: flex; align-items: center; }
