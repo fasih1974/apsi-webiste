@@ -90,6 +90,8 @@ export default function BookingDrawer() {
               <label className="opt"><input type="radio" name="visit" value="DHA Phase 1 clinic (tell me when it opens)" /><b>DHA Phase 1 clinic</b><span>Opening soon</span></label>
             </div>
             <div className="field"><label htmlFor="f-name">Your name</label><input className="input" id="f-name" name="name" type="text" autoComplete="name" aria-describedby="f-name-err" /><p className="err" id="f-name-err" hidden>Enter your name so the clinic knows who to reply to.</p></div>
+            <div className="field"><label htmlFor="f-phone">Phone number</label><input className="input" id="f-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="For example 0300 1234567" aria-describedby="f-phone-err" /><p className="err" id="f-phone-err" hidden>Enter a phone number the clinic can call or WhatsApp, for example 0300 1234567.</p></div>
+            <div className="field"><label htmlFor="f-email">Email <small>(optional)</small></label><input className="input" id="f-email" name="email" type="email" inputMode="email" autoComplete="email" placeholder="you@example.com" aria-describedby="f-email-err" /><p className="err" id="f-email-err" hidden>Check the email address, or leave it empty.</p></div>
             <div className="field"><label htmlFor="f-area">Your area <small>(optional)</small></label><input className="input" id="f-area" name="area" type="text" placeholder="For example F-7 or DHA Phase 2" /></div>
             <div className="field"><label htmlFor="f-notes">Anything we should know? <small>(optional)</small></label><textarea className="input" id="f-notes" name="notes" rows={3} placeholder="How it started, or what makes it worse"></textarea></div>
           </section>
