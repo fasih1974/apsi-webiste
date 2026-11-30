@@ -177,7 +177,9 @@ export const ACRO: Record<string, [string, string, string][]> = {
   love: [['L', 'Load', 'Return to normal activity as soon as symptoms allow. Let pain guide you.'], ['O', 'Optimism', 'Confidence is linked to better outcomes; fear to worse ones.'], ['V', 'Vascularisation', 'Pain-free cardio a few days in boosts blood flow to the tissue.'], ['E', 'Exercise', 'Restore mobility, strength and balance with an active approach.']]
 };
 
-/* Camera stops and where the figure sits on screen for each page: [desktop x, desktop y, phone x, phone y] */
+/* Camera stops, and where the figure sits on screen for each page: [laptop x, laptop y, upright phone x,
+   upright phone y], as a share of the screen (y < 0 raises the figure). Upright phones also step the
+   camera back (fit in Stage.to) so the figure fills the top half, above the text. */
 export const STOPS: Record<string, Cam> = {
   hero: { theta: 0.35, phi: 1.52, r: 4.1, t: [0, 0.92, 0] },
   full: { theta: 0.42, phi: 1.5, r: 4.3, t: [0, 0.9, 0] },
@@ -194,5 +196,5 @@ export const HEAD_LABELS: Record<string, [string, string][]> = {
 };
 export const VIEWS: Record<string, [number, number, number, number]> = {
   home: [0.2, 0, 0, -0.14], tour: [0.22, 0, 0, -0.24], treatments: [0.25, 0, 0, -0.14],
-  'body-map': [0.06, 0, 0, -0.16], recovery: [0.24, 0, 0, -0.14], aesthetic: [0.19, 0.02, 0, -0.14], about: [0.24, 0, 0, -0.14]
+  'body-map': [0.06, 0, 0, 0.06], recovery: [0.24, 0, 0, -0.14], aesthetic: [0.19, 0.02, 0, -0.14], about: [0.24, 0, 0, -0.14]
 };

@@ -30,7 +30,7 @@ export default function Home() {
         </div>
         <div className="stage-ui pe" data-in>
           <LayerToggles />
-          <p className="hint"><svg className="i" aria-hidden="true"><use href="#i-drag"/></svg>Drag to turn. Hover to name a muscle.</p>
+          <p className="hint"><svg className="i" aria-hidden="true"><use href="#i-drag"/></svg><span>Drag to turn.<span className="hint__hover"> Hover to name a muscle.</span></span></p>
         </div>
       </div>
 

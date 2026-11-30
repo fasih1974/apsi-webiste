@@ -5,7 +5,10 @@ export default function MobileMenu() {
     <dialog className="menu" id="menu" aria-label="Menu">
       <div className="menu__top">
         <Brand menuLink />
-        <button type="button" className="icon-btn" data-menu-close aria-label="Close menu"><svg className="i" aria-hidden="true"><use href="#i-close"/></svg></button>
+        <div className="menu__tools">
+          <button type="button" className="icon-btn theme-btn" aria-label="Switch between dark and light mode" title="Dark / light mode"><svg className="i i-moon" aria-hidden="true"><use href="#i-moon"/></svg><svg className="i i-sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
+          <button type="button" className="icon-btn" data-menu-close aria-label="Close menu"><svg className="i" aria-hidden="true"><use href="#i-close"/></svg></button>
+        </div>
       </div>
       <nav aria-label="Menu">
         <a href="#/" data-menu-link>Home</a>

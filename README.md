@@ -22,7 +22,7 @@ The site is a single page with a hash router (`#/treatments`, `#/body-map/knee`,
 | Path | What it holds |
 |---|---|
 | `app/page.tsx` | Assembles every page section, the 3D stage chrome and the booking drawer |
-| `app/globals.css` | All styles. The layout is a fixed 1536 px canvas scaled to fit any screen (see `app/layout.tsx`) |
+| `app/globals.css` | All styles. Laptops and wider screens use a fixed 1536 px canvas scaled to the window. Phones and upright tablets get a one-column layout at their real size (the `@media` blocks at the end). `app/layout.tsx` picks the layout with the same query |
 | `components/pages/` | One component per page: Home, Treatments, BodyMap, Recovery, Aesthetic (face & scalp), About |
 | `lib/content.ts` | Copy and data: body areas, treatments, camera positions, head model labels |
 | `lib/runtime.js` | 3D stage, router, scroll effects, body map and booking drawer. Started once by `components/SiteRuntime.tsx` |
