@@ -31,12 +31,12 @@ export default function BookingDrawer() {
           <button type="button" className="icon-btn" data-close aria-label="Close booking"><svg className="i" aria-hidden="true"><use href="#i-close"/></svg></button>
         </div>
         <div className="prog" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-        <div className="book__body" data-lenis-prevent>
+        <div className="book__body">
           <p className="book__ctx" hidden></p>
 
           <section className="pane" data-step="0">
             <h3 id="q-service" tabIndex={-1}>Which appointment?</h3>
-            <p className="pane__hint">Not sure? Start with a physiotherapy consultation. It is a complete visit, not a step you have to upgrade from.</p>
+            <p className="pane__hint">Not sure? Choose the physiotherapy consultation.</p>
             <div className="opts" role="radiogroup" aria-labelledby="q-service">
               <label className="opt"><input type="radio" name="service" value="Physiotherapy consultation" /><b>Physiotherapy consultation</b><span>Assessment and an exercise plan</span></label>
               <label className="opt"><input type="radio" name="service" value="Advanced hands-on rehabilitation" /><b>Advanced hands-on</b><span>Dedicated manual therapy</span></label>

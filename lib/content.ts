@@ -32,7 +32,7 @@ export interface Treatment {
   zone: string;
   img: string;
   alt: string;
-  meta: string;
+  /** One line under the photo on Home (says something the treatment page doesn't repeat) */
   line: string;
   lead: string;
   /** Appointment type pre-selected in the booking drawer. */
@@ -40,6 +40,7 @@ export interface Treatment {
   tags: [string, string][];
   steps: string[];
   research: string;
+  /** "Before you book" note; empty when there is nothing extra to warn about */
   caution: string;
   cta: string;
 }
@@ -54,7 +55,7 @@ export const ZONES: Record<string, Zone> = {
     problems: [['Postural neck strain', 2, 6, '2–6 wk'], ['Whiplash', 6, 12, '6–12 wk'], ['Cervical disc irritation', 6, 12, '6–12 wk'], ['Tension headaches', 2, 6, '2–6 wk'], ['Stiff upper back', 2, 4, '2–4 wk']],
     treat: [['Assessment and exercise', 'Deep neck flexors, shoulder-blade strength and regular mobility. This is the plan we start with.'], ['Hands-on release, if you want it', 'Upper trapezius, neck extensors and the base of the skull, when dedicated manual time fits the assessment.']],
     ready: 'Full, pain-free rotation and a headache-free working day.',
-    evidence: `Specific strengthening helps chronic neck pain.${cite(19, 'gross2015')} Needling adds nothing over sham here, so we lead with exercise.${cite(6, 'gattie2021')}`
+    evidence: `Specific strengthening helps chronic neck pain, so we lead with exercise.${cite(19, 'gross2015')}`
   },
   shoulder: {
     id: 2, name: 'Shoulder & rotator cuff', window: '6–12 weeks', booking: 'Shoulder',
@@ -87,7 +88,7 @@ export const ZONES: Record<string, Zone> = {
     problems: [['Runner’s knee', 6, 12, '6–12 wk'], ['Patellar tendinopathy', 12, 16, '12+ wk'], ['ACL reconstruction rehab', 36, 52, '9–12 mo'], ['Achilles tendinopathy', 12, 16, '12+ wk'], ['Calf strain', 2, 8, '2–8 wk']],
     treat: [['Assessment and progressive loading', 'Tendon and quadriceps strength, progressed by tests. This is the treatment with the strongest evidence.'], ['Hands-on work, if it fits', 'Sports massage or IASTM for the calf and thigh, and dry needling only after screening and consent.']],
     ready: 'Single-leg hop within 90% of the other side.',
-    evidence: `Loading programmes work for Achilles and patellar tendon pain.${cite(14, 'malliaras2013')} Passing return tests cut ACL re-injury by 84%.${cite(11, 'grindem2016')}`
+    evidence: `Loading programmes work for Achilles and patellar tendon pain.${cite(14, 'malliaras2013')}`
   },
   hip: {
     id: 5, name: 'Hip & groin', window: '2–12 weeks', booking: 'Hip & groin',
@@ -98,7 +99,7 @@ export const ZONES: Record<string, Zone> = {
     problems: [['Adductor strain', 2, 8, '2–8 wk'], ['Hip flexor strain', 2, 6, '2–6 wk'], ['Athletic groin pain', 6, 12, '6–12 wk'], ['Pinching at the front of the hip', 6, 12, '6–12 wk']],
     treat: [['Assessment and graded loading', 'Groin and glute strength, progressed back to sprinting and kicking. This is where we start.'], ['Hands-on release, if you want it', 'Soft-tissue work around the hip and groin for comfort, alongside the loading plan.']],
     ready: 'Change of direction and a squat that match the other side, without a flare.',
-    evidence: 'Groin and hip pain in sport is usually a loading problem. The timeline is set after the assessment, not from this list.'
+    evidence: 'Groin and hip pain in sport is usually a loading problem.'
   },
   ankle: {
     id: 6, name: 'Ankle & foot', window: '2–12 weeks', booking: 'Ankle & foot',
@@ -109,7 +110,7 @@ export const ZONES: Record<string, Zone> = {
     problems: [['Ankle sprain', 2, 8, '2–8 wk'], ['Ankle that keeps rolling', 6, 12, '6–12 wk'], ['Heel and foot pain', 6, 12, '6–12 wk']],
     treat: [['Assessment and supported loading', 'Early movement, balance and calf strength. Prolonged rest is rarely the plan.'], ['Hands-on work, if it fits', 'Calf and foot soft-tissue treatment for comfort while the loading progresses.']],
     ready: 'Walking and hopping without a flare, and balance that matches the other side.',
-    evidence: 'Most sprains do better with early supported movement than with weeks of rest. Your own timeline is set at assessment.'
+    evidence: 'Most sprains do better with early supported movement than with weeks of rest.'
   },
   hand: {
     id: 7, name: 'Hand & wrist', window: '2–12 weeks', booking: 'Hand & wrist',
@@ -120,19 +121,20 @@ export const ZONES: Record<string, Zone> = {
     problems: [['Wrist sprain', 2, 6, '2–6 wk'], ['Grip-related tendon pain', 6, 12, '6–12 wk'], ['Thumb pain with use', 4, 12, '4–12 wk']],
     treat: [['Assessment and graded use', 'Movement and grip, rebuilt in steps you can tolerate. This is the starting plan.'], ['Hands-on work, if it fits', 'Soft-tissue treatment around the wrist and forearm for comfort, with the exercise.']],
     ready: 'Grip and daily tasks without a pain flare.',
-    evidence: 'Most sprains and irritable tendons settle with graded use. The written plan comes after the assessment.'
+    evidence: 'Most sprains and irritable tendons settle with graded use.'
   },
   return: {
     id: 8, name: 'Return to sport', window: 'Tests, not a date', booking: 'Somewhere else',
     page: '#/recovery',
     cam: { theta: 0.4, phi: 1.5, r: 3.5, t: [0, 0.85, 0] },
-    intro: 'Feeling better is a start. Trusting your body for training again is the goal, including after an operation. Return is decided by strength, hop and sport-specific tests, not by a calendar date.',
+    // The stages and the return tests themselves live on the Recovery page; this panel points there
+    intro: 'Getting back to training, including after an operation.',
     assess: 'Strength against the other side, hop or balance tests where they apply, and whether full training is symptom-free.',
     warning: 'After a reconstruction or a fracture, the surgeon’s restrictions come first. We do not clear you for sport from this page.',
     problems: [],
     treat: [],
-    ready: 'The tests for your sport are passed, and full training does not stir the injury up.',
-    evidence: `After ACL reconstruction, passing strength and hop tests before returning cut the re-injury rate.${cite(11, 'grindem2016')}`
+    ready: '',
+    evidence: ''
   }
 };
 export const ZONE_KEYS = ['neck', 'shoulder', 'back', 'knee'];
@@ -140,36 +142,60 @@ export const MAP_KEYS = ['neck', 'shoulder', 'back', 'knee', 'hip', 'ankle', 'ha
 export const ZONE_BY_ID = ['', 'neck', 'shoulder', 'back', 'knee'];
 
 export const TREATMENTS: Treatment[] = [
-  { id: 'massage', name: 'Sports massage & IASTM', short: 'Massage', zone: 'shoulder', img: 'shoulder-massage.jpg', alt: 'Hands massaging a shoulder', meta: '30 to 60 min', line: 'Deep tissue release, and a steel tool used with a clinical reason.',
+  { id: 'massage', name: 'Sports massage & IASTM', short: 'Massage', zone: 'shoulder', img: 'shoulder-massage.jpg', alt: 'Hands massaging a shoulder', line: 'Deep tissue release, and a steel tool used with a clinical reason.',
     lead: 'Deep tissue release for tight, overworked muscle, booked on its own or as part of Advanced Hands-On Rehabilitation. IASTM (instrument-assisted soft tissue mobilisation) is a contoured steel tool for edges the hands reach less easily. It is a tool we choose with a reason. It does not break adhesions or rebuild tissue by itself.',
     book: 'Advanced hands-on rehabilitation',
-    tags: [['Session', '30 to 60 min'], ['Good for', 'soreness, stiffness'], ['Sits inside', 'hands-on rehab, or on its own']],
+    tags: [['Session', '30 to 60 min'], ['Good for', 'soreness, stiffness']],
     steps: ['We find the tight, sensitive areas by feel and by testing how you move.', 'Firm, slow pressure along and across the muscle, with the tool only where it adds something the hands do not.', 'We retest the movement straight away, then give you two or three exercises to keep the range.'],
-    caution: 'Firm pressure can leave you sore for a day or two. The steel tool does not break adhesions or rebuild tissue.',
+    caution: 'Firm pressure can leave you sore for a day or two.',
     research: `Small improvements in flexibility and post-exercise soreness, but it doesn’t make you stronger or faster.${cite(1, 'davis2020')} Of the common recovery methods, massage was the most effective for soreness and fatigue.${cite(2, 'dupuy2018')}`,
     cta: 'Book sports massage' },
-  { id: 'needling', name: 'Dry needling', short: 'Dry needling', zone: 'shoulder', img: 'needles.jpg', alt: 'Fine needles in skin', meta: '15 to 30 min', line: 'An optional add-on, after screening and your consent.',
-    lead: 'Fine, sterile, single-use needles placed into tight bands of muscle that refer pain. It is an optional adjunct once we have assessed you and you have agreed to it, not the plan itself, and not something we use to promise a reset. You may feel a local twitch, then a short ache. Soreness and bruising can follow, and some medicines and conditions mean we will not needle.',
+  { id: 'needling', name: 'Dry needling', short: 'Dry needling', zone: 'shoulder', img: 'needles.jpg', alt: 'Fine needles in skin', line: 'An optional add-on, after screening and your consent.',
+    lead: 'Fine, sterile, single-use needles placed into tight bands of muscle that refer pain. It is an optional adjunct once we have assessed you and you have agreed to it, not the plan itself, and not something we use to promise a reset.',
     tags: [['Session', '15 to 30 min'], ['Feels like', 'a twitch, then an ache'], ['Not for', 'needle phobia, some medicines']],
     steps: ['Screening and consent first: medical history, blood thinners, pregnancy, needle anxiety, and what soreness or bruising can feel like.', 'If you go ahead, needles go into the tight band. You may feel a local twitch.', 'The treated muscle is moved and loaded in the same session. The exercise plan still does the lasting work.'],
-    caution: 'Optional, and only after screening and your consent. A twitch, a short ache, soreness or a bruise can follow. Some medicines and conditions mean we will not needle.',
+    caution: 'Soreness or a bruise can follow.',
     research: `Reduces pain in the short term compared with sham, though evidence quality is low.${cite(4, 'gattie2017')} For neck pain it added nothing over sham,${cite(6, 'gattie2021')} so we don’t use it there by default.`,
     cta: 'Ask about dry needling' },
-  { id: 'cupping', name: 'Cupping, Hijama & dry', short: 'Cupping', zone: 'back', img: 'cupping-glass.jpg', alt: 'Glass cupping on a back', meta: '10 to 20 min', line: 'Dry suction, or Hijama. They are different procedures.',
-    lead: 'Dry cupping is suction only. Cups lift the skin and the tissue under it to ease tight, guarded muscle, and the skin is not cut. Hijama is a separate procedure: small, superficial skin incisions between two rounds of suction. Both are cleaned glass or silicone cups, both can leave round marks for 3 to 10 days, and both are for short-term comfort. We explain the marks, the hygiene and the limits of the evidence before either one.',
+  { id: 'cupping', name: 'Cupping, Hijama & dry', short: 'Cupping', zone: 'back', img: 'cupping-glass.jpg', alt: 'Glass cupping on a back', line: 'Dry suction, or Hijama. They are different procedures.',
+    lead: 'Dry cupping is suction only: cups lift the skin and the tissue under it to ease tight, guarded muscle. Hijama is a separate procedure, with small, superficial skin incisions between two rounds of suction, made with sterile, single-use equipment. Both use cleaned glass or silicone cups, and we explain the marks, the hygiene and the limits of the evidence before either one.',
     tags: [['Session', '10 to 20 min'], ['Marks', 'round, for 3 to 10 days'], ['Difference', 'dry has no incision; Hijama does']],
-    steps: ['We agree which procedure you are having, then screen and clean the skin.', 'Dry cups are left still or glided over oiled skin. Hijama adds superficial incisions between two rounds of suction, and only with your consent.', 'We tell you how long the marks last, then the muscle is moved and stretched.'],
-    caution: 'Dry cupping does not cut the skin. Hijama does. Round marks can last 3 to 10 days. This is for short-term comfort, not a cure.',
-    research: `Most trials report short-term relief, but many are small and at high risk of bias.${cite(7, 'cao2012')} We offer cupping for comfort and short-term relief, not as a cure.`,
+    steps: ['We agree which procedure you are having, then screen and clean the skin.', 'Dry cups are left still or glided over oiled skin. Hijama adds superficial incisions between two rounds of suction, and only with your consent.', 'The muscle is moved and stretched afterwards.'],
+    caution: 'This is for short-term comfort, not a cure.',
+    research: `Most trials report short-term relief, but many are small and at high risk of bias.${cite(7, 'cao2012')}`,
     cta: 'Book cupping' },
-  { id: 'rehab', name: 'Injury rehabilitation', short: 'Rehab', zone: 'knee', img: 'dumbbells.jpg', alt: 'Rehab with dumbbells', meta: 'Written plan', line: 'Feeling better is a start. Trusting your body again is the goal.',
+  { id: 'rehab', name: 'Injury rehabilitation', short: 'Rehab', zone: 'knee', img: 'dumbbells.jpg', alt: 'Rehab with dumbbells', line: 'Feeling better is a start. Trusting your body again is the goal.',
     lead: 'The part of care with the strongest evidence: progressive loading that rebuilds mobility, strength, coordination and how much load the tissue can take. Your plan moves when you pass a test, not when a date arrives, from the first session through to training.',
     book: 'Physiotherapy consultation',
     tags: [['Plan', 'written and tracked'], ['Homework', '15 to 25 min a day'], ['Ends with', 'return-to-sport tests']],
     steps: ['Baseline tests: strength, range, hop or balance, compared side to side.', 'A plan in three stages (settle, rebuild, return), each with an exit test.', 'Load is increased in steps you can track, and retested every few weeks.'],
-    caution: 'Feeling better is a start. You move on when the tests are passed, not when a date arrives.',
-    research: `Exercise is first-line care for low back pain, neck pain and rotator cuff tendinopathy.${cite(17, 'hayden2021')} Tendons respond to progressive loading, not rest.${cite(14, 'malliaras2013')} Strength training cuts sports injuries to under a third.${cite(23, 'lauersen2014')}`,
+    caution: '',
+    research: `Exercise and progressive loading are first-line care for back, neck, shoulder and tendon pain. The studies for each area are listed on the body map.`,
     cta: 'Start a rehab plan' }
+];
+
+export interface Review {
+  /** First name and initial only */
+  name: string;
+  /** What the patient came in with, in a few words */
+  topic: string;
+  text: string;
+}
+
+/* Google reviews of Dr. Ali Musa Butt from patients he treated in the UK (screenshots supplied by the
+   clinic on 2026-12-02: 48 different reviews, all five stars). Quoted word for word; the longer ones stop
+   at a paragraph break. If the count or the wording on Home changes, update both together. */
+export const REVIEW_COUNT = 48;
+export const REVIEWS: Review[] = [
+  { name: 'Jamal N.', topic: 'Shoulder pain', text: 'I came in with ongoing shoulder pain that wasn’t improving, and the assessment with Dr Ali was far more detailed than anything I’d experienced before. He quickly pinpointed what was actually causing the issue and explained it in a way that made complete sense. The treatment was very focused and the rehab plan felt properly tailored rather than the usual generic exercises. After a few sessions my shoulder was moving much better and the pain had reduced significantly. You can tell you’re being treated by someone who really understands complex MSK problems. Would definitely recommend.' },
+  { name: 'Ruben S.', topic: 'Thigh injury before a marathon', text: 'Right-thigh injury 10 days before the Manchester Marathon — Dr. Ali and the team got me running again. I completed the race and almost hit sub-4h. Professional, friendly, and highly recommended. Thank you 🙏' },
+  { name: 'JB A.', topic: 'Back pain after pregnancy', text: 'After having my baby I was struggling with constant back pain and tightness that I just assumed was part of postpartum recovery. I decided to come to Dr Ali and honestly the difference has been INCREDIBLE. The treatment focused on releasing the deep tension that had built up during pregnancy and after birth, and I felt relief almost immediately.' },
+  { name: 'Anthony B.', topic: 'Shoulder pain', text: 'I’ve had shoulder pain for several months and decided to see Ali for physiotherapy. As a doctor, I was very impressed by his professionalism, knowledge, and reassuring approach. After just a few sessions my shoulder feels much better, and I haven’t needed any painkillers since. I would highly recommend Ali to anyone looking for effective physiotherapy.' },
+  { name: 'Kianda H.', topic: 'Calves, Achilles and feet', text: 'I have had a few sessions with Dr Ali. My main issue has been very tight calves, Achilles tendonitis and plantar fasciitis in both legs/feet. After my session last week, the following morning was the first time in around 2/3 years that I was able to walk pain free. He explains everything clearly and the reasons why he prescribes certain instructions he may give you. He is very knowledgeable and I would definitely recommend you give him a try!' },
+  { name: 'Sarah W.', topic: 'Rugby, quad and knee', text: 'I play rugby and have been seeing Ali for a few weeks for deep tissue work on a tight quad which was causing me to suffer knee pain and limiting my ability to play and train. I cannot recommend him highly enough. In a matter of a few weeks I have gone from being worried that I wouldn’t play or train pain free again, to getting more out of the quad and knee than I had for some time prior. Ali is super friendly and approachable, and very knowledgable. This will definitely be part of my rugby prep/recovery regime going forwards.' },
+  { name: 'Mahdi A.', topic: 'Calf strain, football', text: 'I’ve came with a muscle strain in my calves and I took 16 sessions with Dr. Ali Mousa, and it went very very good, I wasn’t able to play football for more than 15 mins before I visit him and now after finishing the sessions my muscles feels perfect and I finally can play football properly without feeling anything in my calves. Dr. Ali Mousa the GOAT' },
+  { name: 'Carol S.', topic: 'Thought it was arthritis', text: 'Fabulous practice. I have been seeing Ali for the last few weeks for, what I thought, was arthritis. Turns out that I needed muscle release and stretching. Ali is extremely knowledgeable, patient and kind. Aswell as being firm with his treatment as was needed. Would 100% recommend and I will continue to return for maintenance.' },
+  { name: 'Gareth S.', topic: 'Neck and shoulder', text: 'Ali was very friendly, professional and thorough. Sorted my neck and shoulder problems out quite quickly with a noticeable improvement after initial diagnosis and treatment.' }
 ];
 
 export const ACRO: Record<string, [string, string, string][]> = {
@@ -177,11 +203,10 @@ export const ACRO: Record<string, [string, string, string][]> = {
   love: [['L', 'Load', 'Return to normal activity as soon as symptoms allow. Let pain guide you.'], ['O', 'Optimism', 'Confidence is linked to better outcomes; fear to worse ones.'], ['V', 'Vascularisation', 'Pain-free cardio a few days in boosts blood flow to the tissue.'], ['E', 'Exercise', 'Restore mobility, strength and balance with an active approach.']]
 };
 
-/* Camera stops, and where the figure sits on screen for each page: [laptop x, laptop y, upright phone x,
-   upright phone y], as a share of the screen (y < 0 raises the figure). Upright phones also step the
-   camera back (fit in Stage.to) so the figure fills the top half, above the text. */
+/* Camera stops, and where the figure sits on screen on the two 3D pages: [laptop x, laptop y, upright
+   phone x, upright phone y], as a share of the screen (y < 0 raises the figure). Upright phones also step
+   the camera back (fit in Stage.to) so the figure fills the top half, above the text. */
 export const STOPS: Record<string, Cam> = {
-  hero: { theta: 0.35, phi: 1.52, r: 4.1, t: [0, 0.92, 0] },
   full: { theta: 0.42, phi: 1.5, r: 4.3, t: [0, 0.9, 0] },
   // Face & scalp page: the head model, then face only, then scalp only
   head: { theta: 0.55, phi: 1.44, r: 0.98, t: [0, 1.6, 0.09] },
@@ -195,6 +220,5 @@ export const HEAD_LABELS: Record<string, [string, string][]> = {
   scalp: [['Frontalis', 'L'], ['Galea aponeurotica (scalp)', 'M'], ['Temporalis', 'L'], ['Occipitalis', 'L'], ['Superficial temporal artery', 'L'], ['Superficial temporal vein', 'L'], ['Supraorbital artery', 'L']]
 };
 export const VIEWS: Record<string, [number, number, number, number]> = {
-  home: [0.2, 0, 0, -0.14], tour: [0.22, 0, 0, -0.24], treatments: [0.25, 0, 0, -0.14],
-  'body-map': [0.06, 0, 0, 0.06], recovery: [0.24, 0, 0, -0.14], aesthetic: [0.19, 0.02, 0, -0.14], about: [0.24, 0, 0, -0.14]
+  home: [0.2, 0, 0, -0.14], 'body-map': [-0.02, 0, 0, 0.06], aesthetic: [0.19, 0.02, 0, -0.14]
 };

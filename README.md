@@ -1,8 +1,8 @@
 # APSI website
 
-Website for Advanced Physio & Sports Injury (APSI), Islamabad. A live 3D anatomy figure stays on screen across every page. The camera turns to the area each section talks about, and page changes run a "scan" transition.
+Website for Advanced Physio & Sports Injury (APSI), Islamabad. A light, clinic-style site with photos and plain cards (dark mode is on the moon button). A 3D anatomy figure is used on two pages: "Where it hurts" (the body map, where you tap the sore spot) and Face & scalp (the facial and scalp muscles). The model only downloads when one of those pages opens.
 
-Built with Next.js 16 (App Router, Turbopack), React 19, three.js, GSAP and Lenis.
+Built with Next.js 16 (App Router, Turbopack), React 19, three.js and GSAP. Scrolling is the browser's own (no smooth-scroll library), which keeps it smooth on laptop graphics and phones.
 
 ## Run it locally
 
@@ -17,7 +17,7 @@ npm start        # serve the production build
 
 ## How it is put together
 
-The site is a single page with a hash router (`#/treatments`, `#/body-map/knee`, …). React renders the markup for every page once. A plain-JavaScript runtime then drives the 3D stage, routing, animations, the body map panel and the booking drawer.
+The site is a single page with a hash router (`#/treatments`, `#/body-map/knee`, …). React renders the markup for every page once. A plain-JavaScript runtime then drives routing (with the page-change scan), the 3D stage on the two 3D pages, the body map panel and the booking drawer.
 
 | Path | What it holds |
 |---|---|
@@ -25,7 +25,9 @@ The site is a single page with a hash router (`#/treatments`, `#/body-map/knee`,
 | `app/globals.css` | All styles. Laptops and wider screens use a fixed 1536 px canvas scaled to the window. Phones and upright tablets get a one-column layout at their real size (the `@media` blocks at the end). `app/layout.tsx` picks the layout with the same query |
 | `components/pages/` | One component per page: Home, Treatments, BodyMap, Recovery, Aesthetic (face & scalp), About |
 | `lib/content.ts` | Copy and data: body areas, treatments, camera positions, head model labels |
-| `lib/runtime.js` | 3D stage, router, scroll effects, body map and booking drawer. Started once by `components/SiteRuntime.tsx` |
+| `lib/runtime.js` | Router, 3D stage (body map and Face & scalp only), body map and booking drawer. Started once by `components/SiteRuntime.tsx` |
+| `public/assets/img/stock/` | Stock photos (Unsplash models, not patients or staff). Swap in the clinic's own photos here |
+| `public/assets/img/team/` | Real photos of the team (Dr. Ali Musa Butt on Home) |
 | `public/assets/anatomy/` | 3D models: `anatomy.*` (full body) and `head.*` (face and scalp muscles, loaded only on the Face & Scalp page) |
 | `scripts/build-head-model.mjs` | Regenerates `head.json` / `head.bin` from BodyParts3D |
 

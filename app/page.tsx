@@ -19,8 +19,10 @@ export default function Page() {
       <a className="skip" href="#app">Skip to content</a>
       <Chrome />
       <Header />
+      {/* Page-change scan (animated by the runtime) */}
       <div className="wipe" aria-hidden="true">
-        <div className="wipe__panel"><div className="wipe__label"></div></div>
+        <div className="wipe__panel"></div>
+        <div className="wipe__label"></div>
         <div className="wipe__line"></div>
       </div>
 

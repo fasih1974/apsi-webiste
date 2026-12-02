@@ -12,7 +12,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: '#0A1420'
+  themeColor: '#FFFFFF'
 };
 
 /* Two layouts:
@@ -25,7 +25,8 @@ export const viewport: Viewport = {
    would scale those units a second time on the canvas.
    --vw / --vh = 1% of the layout width / height. window.UI_SCALE = screen pixels per
    layout pixel, window.STAGE_H = the layout height, for the 3D stage.
-   data-layout on <html> ("phone" or "desktop") tells the runtime which layout is on. */
+   data-layout on <html> ("phone" or "desktop") tells the runtime which layout is on.
+   data-theme="light" is the default; visitors who pick dark mode keep it. */
 const fitScript = `
 (function () {
   var DESIGN_WIDTH = 1536;
@@ -45,8 +46,10 @@ const fitScript = `
     root.style.setProperty('--vh', (screenH / 100) + 'px');
   }
   fitToScreen();
-  // Dark / light mode: use the visitor's last choice (dark by default), before the page paints
-  try { if (localStorage.getItem('apsi-theme') === 'light') root.dataset.theme = 'light'; } catch (e) {}
+  // Dark / light mode: use the visitor's last choice (light by default), before the page paints
+  var theme = 'light';
+  try { if (localStorage.getItem('apsi-theme') === 'dark') theme = 'dark'; } catch (e) {}
+  if (theme === 'light') root.dataset.theme = 'light';
   document.addEventListener('DOMContentLoaded', fitToScreen);
   window.addEventListener('resize', fitToScreen);
   window.addEventListener('orientationchange', fitToScreen);
@@ -59,9 +62,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500..900&family=Figtree:wght@400..800&display=swap" rel="stylesheet" />
+        {/* Newsreader (serif) for headings, Instrument Sans for text and buttons */}
+        <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Newsreader:opsz,wght@6..72,400..700&display=swap" rel="stylesheet" />
         <script dangerouslySetInnerHTML={{ __html: fitScript }} />
-        <link rel="preload" href="/assets/anatomy/anatomy.bin" as="fetch" crossOrigin="anonymous" />
       </head>
       <body suppressHydrationWarning>{children}</body>
     </html>

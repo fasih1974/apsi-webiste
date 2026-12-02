@@ -8,13 +8,10 @@ import type { CSSProperties } from 'react';
 export default function Aesthetic() {
   return (
     <section className="page" data-page="aesthetic" data-title="Face & Scalp | APSI" aria-labelledby="h-aes" hidden>
-      <div className="phero" data-stage>
+      <div className="phero phero--stage" data-stage>
         <div className="wrap">
           <div className="phero__copy pe">
-            <h1 className="h1" id="h-aes" tabIndex={-1}>
-              <span className="ln"><span>No injections.</span></span>
-              <span className="ln ln--red"><span>No surgery.</span></span>
-            </h1>
+            <h1 className="h1" id="h-aes" tabIndex={-1}>No injections. No surgery.</h1>
             <p className="lead" data-in>
               Specialist hands-on care for the face and the scalp. We work on the muscles and soft
               tissue under the skin, the layers you can see on the model.
@@ -34,8 +31,8 @@ export default function Aesthetic() {
           <div className="wrap aes-pin__in">
             <div className="aes-panel pe">
               <nav className="aes-tabs" aria-label="Face or scalp">
-                <a href="#/aesthetic/facial" data-aes-tab="face" aria-current="true"><b>01</b>Face</a>
-                <a href="#/aesthetic/scalp" data-aes-tab="scalp" aria-current="false"><b>02</b>Scalp</a>
+                <a href="#/aesthetic/facial" data-aes-tab="face" aria-current="true">Face</a>
+                <a href="#/aesthetic/scalp" data-aes-tab="scalp" aria-current="false">Scalp</a>
               </nav>
 
               <article className="aes-card is-on" data-aes="face" aria-labelledby="h-face">
@@ -55,13 +52,12 @@ export default function Aesthetic() {
                   <li>Fewer tension headaches</li>
                 </ul>
                 <ol className="aes-steps" role="list">
-                  <li><b>01</b><span>Facial assessment</span></li>
-                  <li><b>02</b><span>Targeted manual release</span></li>
-                  <li><b>03</b><span>Steam &amp; instrument work</span></li>
+                  <li><b>1</b><span>Facial assessment</span></li>
+                  <li><b>2</b><span>Targeted manual release</span></li>
+                  <li><b>3</b><span>Steam &amp; instrument work</span></li>
                 </ol>
                 <div className="aes-card__ft">
                   <button type="button" className="btn btn--red" data-book data-service="Facial myofascial release" data-tx="Advanced facial consultation & release">Book facial consultation</button>
-                  <span>No injections. No surgery.</span>
                 </div>
               </article>
 
@@ -80,14 +76,13 @@ export default function Aesthetic() {
                   <li>Thinning hair</li>
                 </ul>
                 <ol className="aes-steps" role="list">
-                  <li><b>01</b><span>Addressing hair fall</span></li>
-                  <li><b>02</b><span>Revitalising existing hair</span></li>
-                  <li><b>03</b><span>Scalp rejuvenation</span></li>
+                  <li><b>1</b><span>Addressing hair fall</span></li>
+                  <li><b>2</b><span>Revitalising existing hair</span></li>
+                  <li><b>3</b><span>Scalp rejuvenation</span></li>
                 </ol>
                 <p className="aes-quote">“Baby hair growth and denser hair since the first session.” <span>What clients have described</span></p>
                 <div className="aes-card__ft">
                   <button type="button" className="btn btn--red" data-book data-service="Advanced scalp release" data-tx="Advanced hair and scalp consultation">Book scalp consultation</button>
-                  <span>No injections. No surgery.</span>
                 </div>
               </article>
             </div>

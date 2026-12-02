@@ -9,6 +9,13 @@ export default function Sprites() {
       <symbol id="i-drag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" d="M4 12h16M7 9l-3 3 3 3M17 9l3 3-3 3"/></symbol>
       <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></symbol>
       <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+      {/* Icons for the "What are you here for?" cards on Home */}
+      <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></g></symbol>
+      <symbol id="i-clip" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="5" y="4.5" width="14" height="16.5" rx="2.2"/><path d="M9 4.5v-.9c0-.6.4-1 1-1h4c.6 0 1 .4 1 1v.9M8.8 13.2l2.2 2.2 4.2-4.4"/></g></symbol>
+      <symbol id="i-pulse" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" d="M3 12.5h4l2.4-5.5 4.2 11 2.4-5.5H21"/></symbol>
+      <symbol id="i-face" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" strokeLinecap="round"><circle cx="12" cy="12" r="8.6" strokeWidth="1.8"/><path d="M8.6 14.6c.9 1.1 2.1 1.7 3.4 1.7s2.5-.6 3.4-1.7" strokeWidth="1.8"/><path d="M9.2 9.8h.01M14.8 9.8h.01" strokeWidth="2.6"/></g></symbol>
+      <symbol id="i-house" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" d="M4 10.8 12 4l8 6.8V20a1 1 0 0 1-1 1h-4.6v-6H9.6v6H5a1 1 0 0 1-1-1z"/></symbol>
+      <symbol id="i-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" d="M3.5 17l6-6 4 4 7-7M15 8h5.5v5.5"/></symbol>
       <symbol id="i-reset" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></symbol>
     </svg>
   );
