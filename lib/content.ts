@@ -32,13 +32,30 @@ export interface Treatment {
   zone: string;
   img: string;
   alt: string;
-  /** One line under the photo on Home (says something the treatment page doesn't repeat) */
+  /** Focal point when the photo is cropped (CSS object-position); centre when left out */
+  pos?: string;
+  /** Short summary for a treatment card (Dr. Ali's card wording for DTR and sports massage). Not shown at
+      the moment: Home's treatment cards were removed on 2026-12-02. Kept for when a summary card returns. */
   line: string;
+  /** Short motto for that card */
+  cardTag?: string;
+  /** Subtitle under the name on the Treatments page */
+  tagline?: string;
   lead: string;
+  /** Paragraphs after the lead on the Treatments page */
+  body?: string[];
+  /** "The treatment aims to" list */
+  aims?: string[];
+  /** Paragraphs after the aims list */
+  after?: string[];
+  /** Closing line after the description */
+  closing?: string;
   /** Appointment type pre-selected in the booking drawer. */
   book?: string;
   tags: [string, string][];
+  /** "What happens" steps; empty to leave the list out */
   steps: string[];
+  /** Empty to leave the research box out */
   research: string;
   /** "Before you book" note; empty when there is nothing extra to warn about */
   caution: string;
@@ -142,14 +159,60 @@ export const MAP_KEYS = ['neck', 'shoulder', 'back', 'knee', 'hip', 'ankle', 'ha
 export const ZONE_BY_ID = ['', 'neck', 'shoulder', 'back', 'knee'];
 
 export const TREATMENTS: Treatment[] = [
-  { id: 'massage', name: 'Sports massage & IASTM', short: 'Massage', zone: 'shoulder', img: 'shoulder-massage.jpg', alt: 'Hands massaging a shoulder', line: 'Deep tissue release, and a steel tool used with a clinical reason.',
-    lead: 'Deep tissue release for tight, overworked muscle, booked on its own or as part of Advanced Hands-On Rehabilitation. IASTM (instrument-assisted soft tissue mobilisation) is a contoured steel tool for edges the hands reach less easily. It is a tool we choose with a reason. It does not break adhesions or rebuild tissue by itself.',
+  /* Deep tissue release and sports massage: wording supplied by Dr. Ali on 2026-12-02 (card text and page
+     text), used as sent. They are separate services; keep them in separate entries. */
+  { id: 'dtr', name: 'Deep Tissue Release (DTR)', short: 'Deep tissue', zone: 'back', img: 'shoulder-massage.jpg', alt: 'A clinician’s hands working on a shoulder',
+    line: 'An advanced hands-on intervention targeting muscular tension, fascial restrictions and movement dysfunction to improve circulation, restore mobility and facilitate recovery.',
+    cardTag: 'Beyond massage. Clinically driven. Anatomically precise.',
+    tagline: 'Beyond massage. A clinically directed approach to restoring muscular and fascial function.',
+    lead: 'Deep Tissue Release is a specialised hands-on intervention designed to address muscular tension, fascial restrictions, protective guarding and compromised tissue mobility.',
+    body: [
+      'Our approach combines advanced anatomical understanding, detailed physical assessment and precise manual techniques to identify and address dysfunctional tissues at varying depths.',
+      'Rather than applying pressure indiscriminately, we assess how individual tissues respond, working progressively with the body’s physiological and protective mechanisms.'
+    ],
+    aims: [
+      'Reduce persistent muscular tension and stiffness.',
+      'Improve muscular and fascial mobility.',
+      'Promote local circulation and tissue relaxation.',
+      'Reduce pain and movement restrictions.',
+      'Facilitate neuromuscular function.',
+      'Prepare the body for more effective movement and rehabilitation.'
+    ],
+    after: [
+      'At APSI, Deep Tissue Release is delivered by trained physiotherapists, integrating clinical reasoning, anatomical precision and tactile expertise into every intervention.',
+      'The objective is not simply to release tension, but to create favourable physiological conditions for the body to recover, move and function better.'
+    ],
     book: 'Advanced hands-on rehabilitation',
-    tags: [['Session', '30 to 60 min'], ['Good for', 'soreness, stiffness']],
-    steps: ['We find the tight, sensitive areas by feel and by testing how you move.', 'Firm, slow pressure along and across the muscle, with the tool only where it adds something the hands do not.', 'We retest the movement straight away, then give you two or three exercises to keep the range.'],
+    tags: [['Session', '30 to 60 min'], ['Good for', 'persistent tension, stiffness']],
+    steps: ['We find the tight, sensitive areas by feel and by testing how you move.', 'Firm, slow pressure along and across the muscle, worked progressively to the depth each tissue needs.', 'We retest the movement straight away, then give you two or three exercises to keep the range.'],
     caution: 'Firm pressure can leave you sore for a day or two.',
+    research: '',
+    cta: 'Book deep tissue release' },
+  // Keeps the old "massage" id so earlier links to #/treatments/massage still land here
+  { id: 'massage', name: 'Sports massage', short: 'Sports massage', zone: 'knee', img: 'sports-massage.jpg', alt: 'Hands kneading a calf muscle',
+    line: 'A dynamic, moderate-pressure manual therapy focused on relieving muscular fatigue, easing physical tension and supporting recovery. Ideal for routine muscular maintenance and managing the physical demands of sport, exercise and everyday life.',
+    cardTag: 'Recover. Maintain. Perform.',
+    lead: 'A dynamic, moderate-pressure manual therapy focused on relieving muscular fatigue, reducing physical tension and supporting the body’s natural recovery processes.',
+    body: [
+      'Designed for both active individuals and those experiencing everyday muscular stress, sports massage plays an important role in routine physical maintenance, promoting circulation, maintaining tissue mobility and managing accumulated muscular tension.',
+      'Unlike Deep Tissue Release, sports massage focuses on muscular conditioning and recovery rather than intensive, targeted release of deeper tissue restrictions.',
+      'It is an excellent addition to a regular physical maintenance routine, helping the body remain mobile, relaxed and better prepared for the demands of daily life, exercise and sporting performance.'
+    ],
+    closing: 'Recover efficiently. Maintain mobility. Sustain performance.',
+    book: 'Advanced hands-on rehabilitation',
+    tags: [['Session', '30 to 60 min'], ['Good for', 'muscle fatigue, routine maintenance']],
+    steps: [],
+    caution: '',
     research: `Small improvements in flexibility and post-exercise soreness, but it doesn’t make you stronger or faster.${cite(1, 'davis2020')} Of the common recovery methods, massage was the most effective for soreness and fatigue.${cite(2, 'dupuy2018')}`,
     cta: 'Book sports massage' },
+  { id: 'iastm', name: 'IASTM', short: 'IASTM', zone: 'knee', img: 'iastm-tool.jpg', alt: 'A therapist using a hand-held scraping tool along the foot', pos: '50% 30%',
+    line: 'Instrument-assisted soft tissue mobilisation: a contoured steel tool, used with a clinical reason.',
+    lead: 'IASTM (instrument-assisted soft tissue mobilisation) is a contoured steel tool for edges the hands reach less easily. It is a tool we choose with a reason. It does not break adhesions or rebuild tissue by itself.',
+    tags: [['Used', 'inside a hands-on session'], ['Paired with', 'exercise']],
+    steps: ['We find the tight, sensitive areas by feel and by testing how you move.', 'The tool works along and across the tissue, only where it adds something the hands do not.', 'We retest the movement straight away, then give you two or three exercises to keep the range.'],
+    caution: 'Firm pressure can leave you sore for a day or two.',
+    research: `It may give short-term gains in joint range of motion; evidence for longer-term effects on pain and function is limited and mixed.${cite(3, 'cheatham2016')}`,
+    cta: 'Ask about IASTM' },
   { id: 'needling', name: 'Dry needling', short: 'Dry needling', zone: 'shoulder', img: 'needles.jpg', alt: 'Fine needles in skin', line: 'An optional add-on, after screening and your consent.',
     lead: 'Fine, sterile, single-use needles placed into tight bands of muscle that refer pain. It is an optional adjunct once we have assessed you and you have agreed to it, not the plan itself, and not something we use to promise a reset.',
     tags: [['Session', '15 to 30 min'], ['Feels like', 'a twitch, then an ache'], ['Not for', 'needle phobia, some medicines']],
@@ -184,8 +247,7 @@ export interface Review {
 
 /* Google reviews of Dr. Ali Musa Butt from patients he treated in the UK (screenshots supplied by the
    clinic on 2026-12-02: 48 different reviews, all five stars). Quoted word for word; the longer ones stop
-   at a paragraph break. If the count or the wording on Home changes, update both together. */
-export const REVIEW_COUNT = 48;
+   at a paragraph break. The site doesn't print the number of reviews (the client asked for no count). */
 export const REVIEWS: Review[] = [
   { name: 'Jamal N.', topic: 'Shoulder pain', text: 'I came in with ongoing shoulder pain that wasn’t improving, and the assessment with Dr Ali was far more detailed than anything I’d experienced before. He quickly pinpointed what was actually causing the issue and explained it in a way that made complete sense. The treatment was very focused and the rehab plan felt properly tailored rather than the usual generic exercises. After a few sessions my shoulder was moving much better and the pain had reduced significantly. You can tell you’re being treated by someone who really understands complex MSK problems. Would definitely recommend.' },
   { name: 'Ruben S.', topic: 'Thigh injury before a marathon', text: 'Right-thigh injury 10 days before the Manchester Marathon — Dr. Ali and the team got me running again. I completed the race and almost hit sub-4h. Professional, friendly, and highly recommended. Thank you 🙏' },

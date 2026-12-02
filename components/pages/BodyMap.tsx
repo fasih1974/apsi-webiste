@@ -20,14 +20,19 @@ export default function BodyMap() {
         </aside>
       </div>
       <section className="solid sec" aria-labelledby="h-flags">
-        <div className="wrap">
-          <h2 className="h2" id="h-flags">See a doctor first if…</h2>
-          <p className="lead" style={{ marginTop: '18px' }}>Most muscle and joint pain is safe to treat with physiotherapy. We screen for these signs at every assessment.</p>
+        <div className="wrap redflags">
+          <div>
+            <h2 className="h2" id="h-flags">See a doctor first if…</h2>
+            <p className="lead">Most muscle and joint pain is safe to treat with physiotherapy. We screen for these signs at every assessment.</p>
+          </div>
           <div className="flags">
-            <div className="flag"><p>Numbness around the groin or buttocks, or new bladder or bowel changes</p><b>Go to an emergency department now.</b></div>
-            <div className="flag"><p>Pain with fever, unexplained weight loss or a history of cancer</p><b>See your doctor before starting treatment.</b></div>
-            <div className="flag"><p>Pain that is severe at night and not eased by any position</p><b>Get a medical opinion.</b></div>
-            <div className="flag"><p>A fall, collision or crack, and now you can’t bear weight</p><b>Get an X-ray first to rule out a fracture.</b></div>
+            <p className="flags__head" aria-hidden="true"><span>If you notice</span><span>What to do</span></p>
+            <dl>
+              <div className="flag flag--urgent"><dt>Numbness around the groin or buttocks, or new bladder or bowel changes</dt><dd>Go to an emergency department now.</dd></div>
+              <div className="flag"><dt>Pain with fever, unexplained weight loss or a history of cancer</dt><dd>See your doctor before starting treatment.</dd></div>
+              <div className="flag"><dt>Pain that is severe at night and not eased by any position</dt><dd>Get a medical opinion.</dd></div>
+              <div className="flag"><dt>A fall, collision or crack, and now you can’t bear weight</dt><dd>Get an X-ray first to rule out a fracture.</dd></div>
+            </dl>
           </div>
         </div>
       </section>

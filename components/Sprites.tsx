@@ -16,6 +16,9 @@ export default function Sprites() {
       <symbol id="i-face" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" strokeLinecap="round"><circle cx="12" cy="12" r="8.6" strokeWidth="1.8"/><path d="M8.6 14.6c.9 1.1 2.1 1.7 3.4 1.7s2.5-.6 3.4-1.7" strokeWidth="1.8"/><path d="M9.2 9.8h.01M14.8 9.8h.01" strokeWidth="2.6"/></g></symbol>
       <symbol id="i-house" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" d="M4 10.8 12 4l8 6.8V20a1 1 0 0 1-1 1h-4.6v-6H9.6v6H5a1 1 0 0 1-1-1z"/></symbol>
       <symbol id="i-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" d="M3.5 17l6-6 4 4 7-7M15 8h5.5v5.5"/></symbol>
+      {/* Icons for "How we work" on About */}
+      <symbol id="i-book" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" d="M12 6.6c-2-1.5-4.6-2.1-7.6-2.1v13.2c3 0 5.6.6 7.6 2.1 2-1.5 4.6-2.1 7.6-2.1V4.5c-3 0-5.6.6-7.6 2.1zM12 6.6v13.2"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3.2 5 6v5.6c0 4.3 3 7.9 7 9.2 4-1.3 7-4.9 7-9.2V6z"/><path d="m9 12.1 2.1 2.1 4-4.2"/></g></symbol>
       <symbol id="i-reset" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></symbol>
     </svg>
   );

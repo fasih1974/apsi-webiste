@@ -13,7 +13,7 @@ export default function Footer() {
           <div><h4>Contact</h4><ul role="list"><li><a href="tel:+923391115121" data-phone-link><span data-phone-text>0339 1115121</span></a></li><li><a href="https://www.instagram.com/apsi.pk/" data-social="pk">@apsi.pk</a></li><li><a href="https://www.instagram.com/apsi.health/" data-social="health">@apsi.health</a></li><li>DHA Phase 1, Islamabad</li></ul></div>
           <div><h4>Sources</h4><ul role="list"><li><a href="https://apsi-site.vercel.app/research.html" target="_blank" rel="noopener">Evidence library</a></li><li>3D anatomy: BodyParts3D, CC BY 4.0</li></ul></div>
         </div>
-        <div className="footer__base"><p>© 2026 Advanced Physio &amp; Sports Injury Ltd. General information, not a diagnosis.</p><p>Treatment photos are from Unsplash and show models, not patients or staff.</p></div>
+        <div className="footer__base"><p>© 2026 Advanced Physio &amp; Sports Injury Ltd. General information, not a diagnosis.</p><p>Treatment photos are from Unsplash and Pexels and show models, not patients or staff.</p></div>
       </div>
     </footer>
   );

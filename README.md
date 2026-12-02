@@ -26,7 +26,7 @@ The site is a single page with a hash router (`#/treatments`, `#/body-map/knee`,
 | `components/pages/` | One component per page: Home, Treatments, BodyMap, Recovery, Aesthetic (face & scalp), About |
 | `lib/content.ts` | Copy and data: body areas, treatments, camera positions, head model labels |
 | `lib/runtime.js` | Router, 3D stage (body map and Face & scalp only), body map and booking drawer. Started once by `components/SiteRuntime.tsx` |
-| `public/assets/img/stock/` | Stock photos (Unsplash models, not patients or staff). Swap in the clinic's own photos here |
+| `public/assets/img/stock/` | Stock photos (Unsplash and Pexels models, not patients or staff). Swap in the clinic's own photos here |
 | `public/assets/img/team/` | Real photos of the team (Dr. Ali Musa Butt on Home) |
 | `public/assets/anatomy/` | 3D models: `anatomy.*` (full body) and `head.*` (face and scalp muscles, loaded only on the Face & Scalp page) |
 | `scripts/build-head-model.mjs` | Regenerates `head.json` / `head.bin` from BodyParts3D |
@@ -46,3 +46,5 @@ The script downloads the BodyParts3D meshes it needs into the cache folder you n
 ## Credits
 
 Anatomy models: [BodyParts3D](https://lifesciencedb.jp/bp3d/), © The Database Center for Life Science, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The models are simplified for the web. Nerve and face/scalp vessel paths are schematic, not traced from data. The licence requires this attribution to stay with the site.
+
+Treatment photos: [Unsplash](https://unsplash.com/license) and [Pexels](https://www.pexels.com/license/) (free to use, no attribution required). From Pexels: `sports-massage.jpg` ([photo 5888064](https://www.pexels.com/photo/5888064/)), `iastm-tool.jpg` ([photo 27730421](https://www.pexels.com/photo/27730421/)), `shoulder-assessment.jpg` ([photo 5793798](https://www.pexels.com/photo/5793798/)), `band-rehab.jpg` ([photo 4506160](https://www.pexels.com/photo/4506160/)) and `knee-tape.jpg` ([photo 6094040](https://www.pexels.com/photo/6094040/)). Each photo is used in one place only (a treatment's Home card and its Treatments section count as one).

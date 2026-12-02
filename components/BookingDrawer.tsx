@@ -86,8 +86,8 @@ export default function BookingDrawer() {
             <h3 id="q3" tabIndex={-1}>Your details</h3>
             <p className="pane__label" id="l-visit">Where should we see you?</p>
             <div className="opts" role="radiogroup" aria-labelledby="l-visit" style={{ marginTop: '10px' }}>
-              <label className="opt"><input type="radio" name="visit" value="Home visit" defaultChecked /><b>Home visit</b><span>Available now</span></label>
-              <label className="opt"><input type="radio" name="visit" value="DHA Phase 1 clinic (tell me when it opens)" /><b>DHA Phase 1 clinic</b><span>Opening soon</span></label>
+              <label className="opt"><input type="radio" name="visit" value="DHA Phase 1 clinic" defaultChecked /><b>DHA Phase 1 clinic</b><span>Open now</span></label>
+              <label className="opt"><input type="radio" name="visit" value="Home visit" /><b>Home visit</b><span>We come to you</span></label>
             </div>
             <div className="field"><label htmlFor="f-name">Your name</label><input className="input" id="f-name" name="name" type="text" autoComplete="name" aria-describedby="f-name-err" /><p className="err" id="f-name-err" hidden>Enter your name so the clinic knows who to reply to.</p></div>
             <div className="field"><label htmlFor="f-phone">Phone number</label><input className="input" id="f-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="For example 0300 1234567" aria-describedby="f-phone-err" /><p className="err" id="f-phone-err" hidden>Enter a phone number the clinic can call or WhatsApp, for example 0300 1234567.</p></div>

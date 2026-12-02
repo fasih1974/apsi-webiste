@@ -1,3 +1,35 @@
+import { ACRO } from '@/lib/content';
+
+/* The page shows a little at a time so it reads easily, but nothing is cut: the three stages are tabs on a
+   numbered track (one stage open, with "Next stage"), and PEACE and LOVE are two tabs of letter tiles.
+   Each stage ends with its exit test, because the move to the next stage is decided by that test, not a
+   date. The tabs are wired in lib/runtime.js; every panel is in the page, so all the text is still there. */
+const STAGES = [
+  {
+    n: 1, name: 'Settle', when: 'Days 1 to 7',
+    img: 'knee-tape.jpg', alt: 'A knee supported with tape', pos: '50% 68%',
+    text: 'Protect the area, calm pain and swelling, and keep moving what you can.', ref: 'dubois2020', cite: 20,
+    gate: 'Move on when', test: 'Walking and daily tasks don’t cause a pain flare.'
+  },
+  {
+    n: 2, name: 'Rebuild', when: 'Weeks 1 to 6',
+    img: 'mat-stretch.jpg', alt: 'Stretching a leg on a mat', pos: '50% 32%',
+    text: 'Progressive strength and range work, with hands-on treatment to keep the tissue moving.', ref: 'malliaras2013', cite: 14,
+    gate: 'Move on when', test: 'Strength is within about 90% of the other side.'
+  },
+  {
+    n: 3, name: 'Return', when: 'When tests are passed',
+    img: 'blocks.jpg', alt: 'Sprinter pushing off the blocks', pos: '50% 40%',
+    text: 'Sport-specific drills, with load built up in steps until you’re back to full training.', ref: 'ardern2016', cite: 21,
+    gate: 'Back to sport when', test: 'Sport-specific tests and full training cause no symptoms.'
+  }
+];
+
+const GUIDES = [
+  { key: 'peace', word: 'PEACE', when: 'Days 1 to 3' },
+  { key: 'love', word: 'LOVE', when: 'After day 3' }
+];
+
 export default function Recovery() {
   return (
     <section className="page" data-page="recovery" data-title="Recovery | APSI" aria-labelledby="h-rec" hidden>
@@ -7,58 +39,71 @@ export default function Recovery() {
             <h1 className="h1" id="h-rec" tabIndex={-1}>Recovery, stage by stage</h1>
             <p className="lead" data-in>Three stages, each with its own goal and a test to pass before the next. Return is decided by tests, not dates, and your timings are set at assessment.</p>
           </div>
-          <div className="phero__img" data-in><img src="/assets/img/stock/dumbbells.jpg" alt="Rehab with dumbbells" width={1280} height={853} decoding="async" /></div>
+          <div className="phero__img" data-in><img src="/assets/img/stock/band-rehab.jpg" alt="A physiotherapist guiding a shoulder exercise with a resistance band" width={1280} height={853} decoding="async" /></div>
         </div>
       </div>
+
       <section className="solid sec" aria-labelledby="h-stages">
         <div className="wrap">
           <h2 className="h2" id="h-stages">Settle. Rebuild. Return.</h2>
-          <div className="stages">
-            <article className="scard">
-              <div className="scard__img"><img src="/assets/img/stock/leg-exam.jpg" alt="Clinician examining a man’s leg" loading="lazy" decoding="async" /></div>
-              <div className="scard__bar"><i></i></div>
-              <div className="scard__body">
-                <div className="scard__top"><h3 className="h3d"><span className="scard__n">1</span>Settle</h3><span className="scard__when">Days 1 to 7</span></div>
-                <p>Protect the area, calm pain and swelling, and keep moving what you can.<a className="cite" data-ref="dubois2020">[20]</a></p>
-                <p className="scard__exit"><b>Move on when</b>Walking and daily tasks don’t cause a pain flare.</p>
-              </div>
-            </article>
-            <article className="scard">
-              <div className="scard__img"><img src="/assets/img/stock/mat-stretch.jpg" alt="Stretching a leg on a mat" loading="lazy" decoding="async" /></div>
-              <div className="scard__bar"><i></i></div>
-              <div className="scard__body">
-                <div className="scard__top"><h3 className="h3d"><span className="scard__n">2</span>Rebuild</h3><span className="scard__when">Weeks 1 to 6</span></div>
-                <p>Progressive strength and range work, with hands-on treatment to keep the tissue moving.<a className="cite" data-ref="malliaras2013">[14]</a></p>
-                <p className="scard__exit"><b>Move on when</b>Strength is within about 90% of the other side.</p>
-              </div>
-            </article>
-            <article className="scard">
-              <div className="scard__img"><img src="/assets/img/stock/blocks.jpg" alt="Sprinter pushing off the blocks" loading="lazy" decoding="async" /></div>
-              <div className="scard__bar"><i></i></div>
-              <div className="scard__body">
-                <div className="scard__top"><h3 className="h3d"><span className="scard__n">3</span>Return</h3><span className="scard__when">When tests are passed</span></div>
-                <p>Sport-specific drills, with load built up in steps until you’re back to full training.<a className="cite" data-ref="ardern2016">[21]</a></p>
-                <p className="scard__exit"><b>Back to sport when</b>Sport-specific tests and full training cause no symptoms.</p>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-      <section className="solid solid--deep sec" aria-labelledby="h-pl">
-        <div className="wrap split">
-          <div>
-            <h2 className="h2" id="h-pl">Just injured?</h2>
-            <p className="lead" style={{ marginTop: '18px' }}>Start with PEACE, then LOVE: a simple guide for soft-tissue injuries from the British Journal of Sports Medicine.<a className="cite" data-ref="dubois2020">[20]</a></p>
-            <div className="seg" role="group" aria-label="Choose a stage">
-              <button type="button" data-acro="peace" aria-pressed="true">PEACE: days 1 to 3</button>
-              <button type="button" data-acro="love" aria-pressed="false">LOVE: after that</button>
+          <div className="stager" data-stager data-active="1">
+            <div className="stager__tabs" role="tablist" aria-label="The three stages">
+              {STAGES.map((s, i) => (
+                <button type="button" role="tab" className="stab" id={`stab-${s.n}`} aria-controls={`spanel-${s.n}`} aria-selected={i === 0} tabIndex={i === 0 ? 0 : -1} key={s.n}>
+                  <span className="stab__n" aria-hidden="true">{s.n}</span>
+                  <span className="stab__txt"><b>{s.name}</b><span>{s.when}</span></span>
+                </button>
+              ))}
             </div>
+            {STAGES.map((s, i) => (
+              <div className="spanel" role="tabpanel" id={`spanel-${s.n}`} aria-labelledby={`stab-${s.n}`} hidden={i !== 0} key={s.n}>
+                <div className="spanel__img"><img src={`/assets/img/stock/${s.img}`} alt={s.alt} style={{ objectPosition: s.pos }} loading="lazy" decoding="async" /></div>
+                <div className="spanel__body">
+                  <p className="spanel__kicker">Stage {s.n} of {STAGES.length}</p>
+                  <h3 className="h3d">{s.name}</h3>
+                  <p className="spanel__text">{s.text}<a className="cite" data-ref={s.ref}>[{s.cite}]</a></p>
+                  <p className="gate"><b>{s.gate}</b>{s.test}</p>
+                  <div className="row-ctas">
+                    {i < STAGES.length - 1
+                      ? <button type="button" className="btn" data-stage-go={s.n + 1}>Next stage: {STAGES[i + 1].name}<svg className="i i--flip" aria-hidden="true"><use href="#i-back"/></svg></button>
+                      : <button type="button" className="btn" data-stage-jump>See the return tests<svg className="i i--down" aria-hidden="true"><use href="#i-back"/></svg></button>}
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
-          <ol className="acro" role="list" data-acro-list aria-live="polite"></ol>
         </div>
       </section>
+
+      <section className="solid solid--deep sec" aria-labelledby="h-pl">
+        <div className="wrap">
+          <div className="sec__head sec__head--split">
+            <h2 className="h2" id="h-pl">Just injured?</h2>
+            <p className="lead">Start with PEACE, then LOVE: a simple guide for soft-tissue injuries from the British Journal of Sports Medicine.<a className="cite" data-ref="dubois2020">[20]</a></p>
+          </div>
+          <div className="pl" data-pl data-active="1">
+            <div className="seg" role="tablist" aria-label="PEACE or LOVE">
+              {GUIDES.map((g, i) => (
+                <button type="button" role="tab" id={`pltab-${g.key}`} aria-controls={`plpanel-${g.key}`} aria-selected={i === 0} tabIndex={i === 0 ? 0 : -1} key={g.key}>
+                  <b>{g.word}</b><span>{g.when}</span>
+                </button>
+              ))}
+            </div>
+            {GUIDES.map((g, i) => (
+              <div role="tabpanel" id={`plpanel-${g.key}`} aria-labelledby={`pltab-${g.key}`} hidden={i !== 0} key={g.key}>
+                <ol className="letters" role="list">
+                  {ACRO[g.key].map(([l, word, d]) => (
+                    <li className="letter" key={word}><span className="letter__l" aria-hidden="true">{l}</span><b>{word}</b><span>{d}</span></li>
+                  ))}
+                </ol>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="solid sec" aria-labelledby="h-rts">
-        <div className="wrap split">
+        <div className="wrap split split--center">
           <div>
             <h2 className="h2" id="h-rts">Ready to return?</h2>
             <p className="lead" style={{ marginTop: '18px' }}>After ACL reconstruction, passing these four tests cut re-injury risk by 84%.<a className="cite" data-ref="grindem2016">[11]</a> Tick the ones you’ve passed.</p>

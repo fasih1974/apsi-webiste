@@ -4,7 +4,7 @@ import './globals.css';
 export const metadata: Metadata = {
   title: 'APSI | Physio & Sports Injury Care in Islamabad',
   description:
-    'Specialist physiotherapy and sports injury care in Islamabad. Hands-on treatment, a written rehab plan, and home visits available now. DHA Phase 1 clinic opening soon.',
+    'Specialist physiotherapy and sports injury care in Islamabad. Hands-on treatment and a written rehab plan, at our DHA Phase 1 clinic or with a home visit.',
   icons: { icon: { url: '/assets/logo-mark.svg', type: 'image/svg+xml' } }
 };
 
