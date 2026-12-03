@@ -3,6 +3,25 @@ import { REVIEWS } from '@/lib/content';
 // "Jamal N." -> "JN", for the round initials on each review
 const initials = (name: string) => name.replace(/\./g, '').split(/\s+/).map((p) => p[0]).join('').slice(0, 2).toUpperCase();
 
+// "What are you here for?": six ways in, under the hero. The body map comes first and is featured.
+const PATHS = [
+  { href: '#/body-map', icon: 'i-pin', title: 'Pain or an injury', text: 'Find the sore spot on the body map' },
+  { book: 'Physiotherapy consultation', icon: 'i-clip', title: 'An assessment', text: 'Book a physiotherapy consultation' },
+  { href: '#/treatments', icon: 'i-pulse', title: 'Hands-on treatment', text: 'Massage, needling, cupping and rehab' },
+  { href: '#/aesthetic', icon: 'i-face', title: 'Face or scalp', text: 'A separate service from injury care' },
+  { href: '#/about/visits', icon: 'i-house', title: 'A visit at home', text: 'How home visits work' },
+  { href: '#/recovery', icon: 'i-up', title: 'Recovery and return', text: 'The three stages of rehab' }
+];
+
+const SPORTS = ['Cricket', 'Football', 'Padel', 'Running', 'Tennis', 'Squash', 'Hockey', 'Golf', 'Strength training', 'Martial arts', 'Badminton', 'Cycling'];
+
+const STEPS = [
+  ['Choose the appointment', 'Consultation, hands-on, facial or scalp. Then where it hurts, what you want to get back to, when suits you, and your name.'],
+  ['We confirm a time', 'Your answers become a ready-written message. The clinic replies to confirm your visit.'],
+  ['Your assessment', 'At the clinic or at home. About an hour, and treatment starts the same day.'],
+  ['Follow your written plan', 'Two or three exercises to start, and a plan that is tracked and reviewed as you progress.']
+];
+
 /* Home introduces the practice and points to the pages that hold the detail. Each piece of
    information lives on one page only: areas and recovery windows on the body map, treatment
    details on Treatments, the stages on Recovery, face and scalp on its own page, and the
@@ -11,31 +30,57 @@ export default function Home() {
   return (
     <section className="page" data-page="home" data-title="APSI | Physio & Sports Injury Care in Islamabad" aria-labelledby="h-home">
       <div className="hero">
-        <div className="wrap hero__grid">
-          <div className="hero__copy">
-            <h1 className="mega" id="h-home" tabIndex={-1}>You know where it hurts. Let’s work out why.</h1>
-            <p className="lead" data-in>The back pain that keeps returning. The shoulder that catches when you train. The neck tension you’ve learned to live with. We start by understanding your symptoms, then build treatment and rehabilitation around your body and your goals.</p>
-            <div className="ctas" data-in>
-              <button type="button" className="btn btn--red" data-book>Book an assessment</button>
-              <a className="btn" href="#approach">Explore our approach</a>
+        <div className="wrap">
+          <div className="hero__grid">
+            <div className="hero__copy">
+              <h1 className="mega" id="h-home" tabIndex={-1}>You know where it hurts. Let’s work out why.</h1>
+              <p className="lead" data-in>The back pain that keeps returning. The shoulder that catches when you train. The neck tension you’ve learned to live with. We start by understanding your symptoms, then build treatment and rehabilitation around your body and your goals.</p>
+              <div className="ctas" data-in>
+                <button type="button" className="btn btn--red" data-book>Book an assessment</button>
+                <a className="btn" href="#approach">Explore our approach</a>
+              </div>
+              <ul className="avail" role="list" data-in>
+                <li>DHA Phase 1 clinic now open</li>
+                <li>Home visits available</li>
+              </ul>
             </div>
-            <ul className="avail" role="list" data-in>
-              <li className="avail__now">DHA Phase 1 clinic now open</li>
-              <li className="avail__now">Home visits available</li>
-            </ul>
+            <figure className="hero__doc" data-in>
+              <div className="hero__portrait">
+                <img src="/assets/img/team/ali-musa-butt.jpg" alt="Dr. Ali Musa Butt" width={960} height={960} fetchPriority="high" />
+              </div>
+              <figcaption className="doc-card">
+                <b className="doc-card__name">Dr. Ali Musa Butt</b>
+                <span className="doc-card__role">Specialist MSK Physiotherapist</span>
+                <span className="doc-card__meta">Co-founder &amp; Director</span>
+                <span className="doc-card__meta">Rehabilitation Innovator</span>
+                <a className="doc-card__rating" href="#reviews"><span className="stars" aria-hidden="true">★★★★★</span>Five-star Google reviews</a>
+              </figcaption>
+            </figure>
           </div>
-          <figure className="hero__doc" data-in>
-            <div className="hero__portrait">
-              <img src="/assets/img/team/ali-musa-butt.jpg" alt="Dr. Ali Musa Butt" width={960} height={960} fetchPriority="high" />
-            </div>
-            <figcaption className="doc-card">
-              <b className="doc-card__name">Dr. Ali Musa Butt</b>
-              <span className="doc-card__role">Specialist MSK Physiotherapist</span>
-              <span className="doc-card__meta">Co-founder &amp; Director</span>
-              <span className="doc-card__meta">Rehabilitation Innovator</span>
-              <a className="doc-card__rating" href="#reviews"><span className="stars" aria-hidden="true">★★★★★</span>Five-star Google reviews</a>
-            </figcaption>
-          </figure>
+
+          <nav className="paths" aria-labelledby="h-find">
+            <h2 className="paths__title" id="h-find">What are you here for?</h2>
+            <ul className="paths__list" role="list">
+              {PATHS.map((p, i) => {
+                const inner = (
+                  <>
+                    <span className="path__icon" aria-hidden="true"><svg className="i"><use href={`#${p.icon}`}/></svg></span>
+                    <b className="path__title">{p.title}</b>
+                    <span className="path__text">{p.text}</span>
+                    <svg className="i path__go" aria-hidden="true"><use href="#i-back"/></svg>
+                  </>
+                );
+                const cls = 'path' + (i === 0 ? ' path--lead' : '');
+                return (
+                  <li key={p.title}>
+                    {p.href
+                      ? <a className={cls} href={p.href}>{inner}</a>
+                      : <button type="button" className={cls} data-book data-service={p.book}>{inner}</button>}
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
         </div>
       </div>
 
@@ -73,28 +118,41 @@ export default function Home() {
             })}
           </ul>
           </div>
-        </div>
-      </section>
 
-      <section className="solid solid--deep sec" aria-labelledby="h-find">
-        <div className="wrap">
-          <h2 className="h2" id="h-find">What are you here for?</h2>
-          <div className="finder">
-            <a className="finder__item" href="#/body-map"><span className="finder__icon" aria-hidden="true"><svg className="i"><use href="#i-pin"/></svg></span><b>Pain or an injury</b><span>Find the sore spot on the body map</span></a>
-            <button type="button" className="finder__item" data-book data-service="Physiotherapy consultation"><span className="finder__icon" aria-hidden="true"><svg className="i"><use href="#i-clip"/></svg></span><b>An assessment</b><span>Book a physiotherapy consultation</span></button>
-            <a className="finder__item" href="#/treatments"><span className="finder__icon" aria-hidden="true"><svg className="i"><use href="#i-pulse"/></svg></span><b>Hands-on treatment</b><span>Massage, needling, cupping and rehab</span></a>
-            <a className="finder__item" href="#/aesthetic"><span className="finder__icon" aria-hidden="true"><svg className="i"><use href="#i-face"/></svg></span><b>Face or scalp</b><span>A separate service from injury care</span></a>
-            <a className="finder__item" href="#/about/visits"><span className="finder__icon" aria-hidden="true"><svg className="i"><use href="#i-house"/></svg></span><b>A visit at home</b><span>How home visits work</span></a>
-            <a className="finder__item" href="#/recovery"><span className="finder__icon" aria-hidden="true"><svg className="i"><use href="#i-up"/></svg></span><b>Recovery and return</b><span>The three stages of rehab</span></a>
+          {/* What the research tells us: a second row in the same band, title on the left like the reviews */}
+          <hr className="rv-sep" />
+          <h2 className="h2 proof__title" id="h-ev">What the research tells us</h2>
+          <div className="proof">
+            <article className="pcard">
+              <p className="pcard__n">28<small>vs</small>51</p>
+              <h3>Days back to training</h3>
+              <p>for hamstring strains rehabbed with lengthening exercises, versus a conventional programme.</p>
+              <p className="pcard__src">Askling et al., 2013 <a className="cite" data-ref="askling2013">[9]</a></p>
+            </article>
+            <article className="pcard">
+              <p className="pcard__n">&lt;⅓</p>
+              <h3>The injuries, with strength work</h3>
+              <p>Strength training cut sports injuries to under a third. Stretching alone showed no protective effect.</p>
+              <p className="pcard__src">Lauersen et al., 2014 <a className="cite" data-ref="lauersen2014">[23]</a></p>
+            </article>
+            <article className="pcard pcard--sports" aria-labelledby="h-sports">
+              <h3 id="h-sports">Sports we work with</h3>
+              <ul className="chips" role="list">{SPORTS.map((s) => <li key={s}>{s}</li>)}</ul>
+            </article>
           </div>
         </div>
       </section>
 
-      <section className="solid sec" id="approach" aria-labelledby="h-paths">
-        <div className="wrap">
-          <div className="sec__head sec__head--split">
+      <section className="solid solid--deep sec" id="approach" aria-labelledby="h-paths">
+        <div className="wrap approach">
+          <div className="approach__intro">
             <h2 className="h2" id="h-paths">We don’t start with a technique. We start with you.</h2>
             <p className="lead">Two people can point to the same painful area and need very different care. We listen, assess, examine and explain the findings before recommending a plan.</p>
+            {/* The full answer opens from one line, so the choice beside it stays easy to scan */}
+            <details className="tier-help">
+              <summary><b>Not sure which to book?</b> Start with the consultation.</summary>
+              <p>We assess you and explain whether a dedicated manual session would suit your presentation and your goals. The consultation is a full appointment, not a deposit toward an upgrade. If you already want the hands-on session, ask for it directly; we still screen for suitability.</p>
+            </details>
           </div>
           <div className="tiers">
             <article className="tier">
@@ -120,21 +178,6 @@ export default function Home() {
               </div>
             </article>
           </div>
-          <p className="aside-note">Not sure which to book? Start with the consultation. We assess you and explain whether a dedicated manual session would suit your presentation and your goals. The consultation is a full appointment, not a deposit toward an upgrade. If you already want the hands-on session, ask for it directly; we still screen for suitability.</p>
-        </div>
-      </section>
-
-      <section className="solid solid--deep sec" aria-labelledby="h-ev">
-        <div className="wrap evidence">
-          <h2 className="h2" id="h-ev">What the research tells us</h2>
-          <div className="stats">
-            <div className="stat"><p className="stat__n">28<small>vs</small>51</p><h3>Days back to training</h3><p>for hamstring strains rehabbed with lengthening exercises, versus a conventional programme.</p><p className="src">Askling et al., 2013 <a className="cite" data-ref="askling2013">[9]</a></p></div>
-            <div className="stat"><p className="stat__n">&lt;⅓</p><h3>The injuries, with strength work</h3><p>Strength training cut sports injuries to under a third. Stretching alone showed no protective effect.</p><p className="src">Lauersen et al., 2014 <a className="cite" data-ref="lauersen2014">[23]</a></p></div>
-            <div className="stat sports">
-              <h3 id="h-sports">Sports we work with</h3>
-              <p>Cricket, football, padel, running, tennis, squash, hockey, golf, strength training, martial arts, badminton and cycling.</p>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -152,10 +195,9 @@ export default function Home() {
           <div>
             <h3 className="cta__how" id="h-how">How booking works</h3>
             <ol className="steps" role="list">
-              <li className="step"><span className="step__n" aria-hidden="true">1</span><h4>Choose the appointment</h4><p>Consultation, hands-on, facial or scalp. Then where it hurts, what you want to get back to, when suits you, and your name.</p></li>
-              <li className="step"><span className="step__n" aria-hidden="true">2</span><h4>We confirm a time</h4><p>Your answers become a ready-written message. The clinic replies to confirm your visit.</p></li>
-              <li className="step"><span className="step__n" aria-hidden="true">3</span><h4>Your assessment</h4><p>At the clinic or at home. About an hour, and treatment starts the same day.</p></li>
-              <li className="step"><span className="step__n" aria-hidden="true">4</span><h4>Follow your written plan</h4><p>Two or three exercises to start, and a plan that is tracked and reviewed as you progress.</p></li>
+              {STEPS.map(([title, text], i) => (
+                <li className="step" key={title}><span className="step__n" aria-hidden="true">{i + 1}</span><h4>{title}</h4><p>{text}</p></li>
+              ))}
             </ol>
           </div>
         </div>
