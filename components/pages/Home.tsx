@@ -51,7 +51,7 @@ export default function Home() {
               <figcaption className="doc-card">
                 <b className="doc-card__name">Dr. Ali Musa Butt</b>
                 <span className="doc-card__role">Specialist MSK Physiotherapist</span>
-                <span className="doc-card__meta">Co-founder &amp; Director</span>
+                <span className="doc-card__meta">Founder &amp; Director</span>
                 <span className="doc-card__meta">Rehabilitation Innovator</span>
                 <a className="doc-card__rating" href="#reviews"><span className="stars" aria-hidden="true">★★★★★</span>Five-star Google reviews</a>
               </figcaption>
