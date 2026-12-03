@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 
 const LAYERS = [
-  { key: 'muscle', label: 'Muscles', color: '#E0313F' },
+  { key: 'muscle', label: 'Muscles', color: '#E01414' },
   { key: 'nerve', label: 'Nerves', color: '#E3AD24' },
   { key: 'bone', label: 'Skeleton', color: '#ECE6D8' }
 ];
