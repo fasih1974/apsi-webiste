@@ -643,17 +643,9 @@ p { text-wrap: pretty; }
 .check span { font-size: 14px; color: var(--bone-2); }
 
 /* ---------- About page ---------- */
-/* Hero: Dr. Ali's round portrait (as on Home) with his name card under it, and a treatment photo
-   overlapping the circle's lower left. The photo file is already a circle on white, so it stays round. */
-.duo { position: relative; aspect-ratio: 6 / 5; }
-.duo__main { position: absolute; top: 0; right: 2%; width: 66%; margin: 0; }
-.duo__photo { display: block; aspect-ratio: 1; overflow: hidden; border-radius: 50%; background: #17120F; }
-.duo__photo img { width: 100%; height: 100%; object-fit: cover; }
-.duo__tag { position: absolute; left: 50%; bottom: -16px; transform: translateX(-50%); display: grid; justify-items: center; gap: 1px; padding: 11px 20px; border-radius: 14px; background: var(--night-3); border: 1px solid var(--line); box-shadow: var(--shadow-lg); text-align: center; white-space: nowrap; }
-.duo__tag b { font-family: var(--serif); font-size: 1.15rem; font-weight: 500; line-height: 1.2; color: var(--bone); }
-.duo__tag span { font-size: 13px; font-weight: 600; color: var(--accent); }
-.duo__side { position: absolute; left: 0; bottom: 0; width: 42%; height: 54%; overflow: hidden; border-radius: 18px; border: 6px solid var(--night); background: var(--night-2); box-shadow: var(--shadow-lg); }
-.duo__side img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+/* Hero: one photo, the APSI team at work (the clinic's own photo) */
+.about__photo { margin: 0; aspect-ratio: 6 / 5; overflow: hidden; border-radius: 24px; background: var(--night-2); box-shadow: var(--shadow-lg); }
+.about__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
 /* Hero: Dr. Ali's tagline and introduction */
 .about__tagline { margin-top: 16px; font-family: var(--serif); font-size: 1.3rem; line-height: 1.45; color: var(--bone); text-wrap: balance; }
 .page[data-page="about"] .phero .lead { margin-top: 18px; }
@@ -1010,13 +1002,7 @@ p { text-wrap: pretty; }
   .check { padding: 12px 14px; }
 
   /* About */
-  /* Phones: the treatment photo moves to the top left so it never covers Dr. Ali's name card */
-  .duo { aspect-ratio: 1 / 0.95; }
-  .duo__main { top: 12%; width: 70%; }
-  .duo__side { top: 0; bottom: auto; width: 42%; height: 50%; border-width: 4px; }
-  .duo__tag { bottom: -12px; padding: 8px 14px; }
-  .duo__tag b { font-size: 1rem; }
-  .duo__tag span { font-size: 12px; }
+  .about__photo { aspect-ratio: 1; border-radius: 18px; }
   .about__tagline { font-size: 1.15rem; }
   /* One row that scrolls sideways, edge to edge, instead of wrapping unevenly */
   .story__tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }

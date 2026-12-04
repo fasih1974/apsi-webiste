@@ -41,14 +41,10 @@ export default function About() {
             <p className="lead" data-in>Advanced Physio &amp; Sports Injury (APSI) was founded with a clear ambition: to redefine the way musculoskeletal physiotherapy and sports injury rehabilitation are understood, delivered and experienced.</p>
             <p className="about__p" data-in>Following the establishment of our clinical model in the United Kingdom, we are bringing our expertise, specialist hands-on approach and international clinical experience to Pakistan.</p>
           </div>
-          {/* Dr. Ali (the same round portrait as Home, with his name card), and a treatment photo overlapping it */}
-          <div className="duo" data-in>
-            <figure className="duo__main">
-              <span className="duo__photo"><img src="/assets/img/team/ali-musa-butt.jpg" alt="Dr. Ali Musa Butt" width={960} height={960} decoding="async" /></span>
-              <figcaption className="duo__tag"><b>Dr. Ali Musa Butt</b><span>Specialist MSK Physiotherapist</span></figcaption>
-            </figure>
-            <div className="duo__side"><img src="/assets/img/stock/shoulder-assessment.jpg" alt="A physiotherapist checking how far a patient’s shoulder moves" width={853} height={1280} decoding="async" /></div>
-          </div>
+          {/* One photo only (the user's choice): the APSI team at work, the clinic's own photo supplied 2026-12-05 */}
+          <figure className="about__photo" data-in>
+            <img src="/assets/img/team/apsi-team-session.jpg" alt="APSI clinicians assessing athletes on treatment couches at an APSI Health session" width={1110} height={1600} decoding="async" />
+          </figure>
         </div>
       </div>
 
