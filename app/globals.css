@@ -761,7 +761,7 @@ p { text-wrap: pretty; }
 .prog i.on { background: var(--red); }
 .book__body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 26px 24px 14px; }
 .book__ctx { display: inline-flex; margin-bottom: 14px; padding: 5px 12px; border-radius: 999px; background: rgba(224, 20, 20, 0.12); color: var(--red-text); font-size: 13.5px; font-weight: 600; }
-.book__ctx[hidden], .pane[hidden], .err[hidden], .demo[hidden] { display: none; }
+.book__ctx[hidden], .pane[hidden], .err[hidden], .demo[hidden], .book__actions[hidden], .book__sent[hidden], .book__fail[hidden] { display: none; }
 .pane h3 { font-family: var(--serif); font-weight: 500; font-size: 1.85rem; line-height: 1.15; letter-spacing: -0.015em; outline: none; }
 .pane__hint { margin-top: 8px; font-size: 15px; color: var(--bone-2); }
 .pane__label { margin-top: 22px; font-size: 14.5px; font-weight: 600; }
@@ -786,8 +786,16 @@ p { text-wrap: pretty; }
 .input:focus { outline: none; border-color: var(--bone); }
 .input[aria-invalid="true"] { border-color: var(--red); }
 .err { margin-top: 10px; font-size: 14.5px; font-weight: 600; color: var(--red-text); }
-.bubble-wrap { margin-top: 20px; padding: 18px; border-radius: 18px; background: #0B141A; border: 1px solid var(--line); }
-.bubble { max-width: 94%; margin-left: auto; padding: 12px 14px; border-radius: 14px 14px 4px 14px; background: #005C4B; color: #E9EDEF; font-size: 15px; line-height: 1.5; white-space: pre-line; }
+.bubble-wrap { margin-top: 20px; padding: 16px 18px; border-radius: 16px; background: var(--night-2); border: 1px solid var(--line); }
+.bubble { color: var(--bone); font-size: 15px; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }
+.book__actions { display: grid; gap: 10px; margin-top: 20px; }
+.book__actions .btn[disabled] { opacity: 0.7; cursor: progress; }
+.book__sent { margin-top: 20px; padding: 16px 18px; border-radius: 14px; background: rgba(60, 203, 127, 0.1); border: 1px solid rgba(60, 203, 127, 0.32); }
+.book__sent p { font-size: 15px; line-height: 1.5; color: var(--bone); }
+.book__sent b { display: block; margin-bottom: 2px; font-size: 16px; color: var(--green-text); }
+.book__sent .btn { margin-top: 14px; }
+.book__fail { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: rgba(224, 20, 20, 0.08); border: 1px solid rgba(224, 20, 20, 0.3); font-size: 14px; line-height: 1.5; color: var(--red-text); }
+.book__fail a { color: inherit; font-weight: 700; }
 .demo { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: rgba(227, 173, 36, 0.1); border: 1px solid rgba(227, 173, 36, 0.3); font-size: 14px; color: var(--gold-text); }
 .book__foot { display: flex; gap: 10px; padding: 14px 24px calc(18px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
 .book__foot[hidden] { display: none; }

@@ -100,11 +100,17 @@ export default function BookingDrawer() {
             <h3 id="q4" tabIndex={-1}>Check your message</h3>
             <p className="pane__hint">This is what the clinic will receive.</p>
             <div className="bubble-wrap"><p className="bubble"></p></div>
-            <div style={{ display: 'grid', gap: '10px', marginTop: '20px' }}>
-              <button type="button" className="btn btn--red btn--block" data-send><svg className="i" aria-hidden="true"><use href="#i-wa"/></svg>Send request</button>
+            <div className="book__actions">
+              <button type="button" className="btn btn--red btn--block" data-send><svg className="i" aria-hidden="true"><use href="#i-mail"/></svg><span data-send-label>Send request</span></button>
               <button type="button" className="btn btn--block" data-edit>Edit answers</button>
             </div>
-            <p className="demo" role="status" hidden>Demo mode: nothing was sent. Add the clinic’s WhatsApp number in the CONTACT settings at the top of the script to turn sending on.</p>
+            {/* The request is emailed to the clinic (lib/runtime.js, CONTACT.bookingKey) */}
+            <div className="book__sent" role="status" hidden>
+              <p><b>Request sent.</b>The clinic will confirm your time by phone or WhatsApp.</p>
+              <button type="button" className="btn btn--block" data-done>Close</button>
+            </div>
+            <p className="book__fail" role="alert" hidden>Your request didn’t send. Check your internet connection and try again, or call <a href="tel:+923391115121" data-phone-link><span data-phone-text>0339 1115121</span></a>.</p>
+            <p className="demo" role="status" hidden>Demo mode: nothing was sent. Add the booking email key (CONTACT.bookingKey) at the top of the script to turn sending on.</p>
           </section>
         </div>
         <div className="book__foot"><button type="submit" className="btn btn--red" data-next>Continue</button></div>

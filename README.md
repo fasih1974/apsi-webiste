@@ -33,7 +33,7 @@ The site is a single page with a hash router (`#/treatments`, `#/body-map/knee`,
 
 ### Before launch
 
-`lib/runtime.js` starts with a `CONTACT` block that holds the phone, WhatsApp and Instagram details. Check them before going live. While `CONTACT.whatsapp` is empty, the booking drawer shows a demo message instead of opening WhatsApp.
+`lib/runtime.js` starts with a `CONTACT` block that holds the phone and Instagram details and the booking email key. Booking requests are emailed to the clinic's inbox through [Web3Forms](https://web3forms.com/) (free plan, 250 a month); the access key in `CONTACT.bookingKey` is public by design and can only send to that inbox. While it is empty, the booking drawer shows a demo message instead of sending.
 
 ### Rebuilding the face & scalp model
 
